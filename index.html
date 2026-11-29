@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diskussion B2.1 – Anwesenheitspflicht</title>
+<style>
+:root{--bg:#fff;--fg:#1b1f2a;--mut:#5a6270;--line:#d5d9e0;--chip:#f1f4f9;--acc:#1f4e9c;--ok:#1c7a45;--okb:#e3f4ea;--bad:#b3261e;--badb:#fbe4e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181f;--fg:#e8ebf2;--mut:#a3abba;--line:#343a47;--chip:#222732;--acc:#8fb4f5;--ok:#7fd6a0;--okb:#173324;--bad:#f2928b;--badb:#3b1d1b}}
+:root[data-theme="dark"]{--bg:#15181f;--fg:#e8ebf2;--mut:#a3abba;--line:#343a47;--chip:#222732;--acc:#8fb4f5;--ok:#7fd6a0;--okb:#173324;--bad:#f2928b;--badb:#3b1d1b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:21px;margin:0 0 6px}h3{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px}.mut{color:var(--mut)}
+section{border-top:2px solid var(--line);padding:28px 0 8px;margin-top:28px}
+.chip{display:inline-block;font:inherit;color:inherit;background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 6px 8px 0;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--acc)}.chip:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.blk .chip{display:block;width:100%;margin-right:0}
+.box{min-height:56px;border:2px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:12px}
+.box.sel{border-color:var(--acc)}
+.chip.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.chip.ok,select.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.chip.bad,select.bad{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.ctl button{font:inherit;padding:9px 16px;border-radius:8px;border:1px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer}
+.ctl button.main{background:var(--acc);color:var(--bg)}
+.res{font-weight:bold}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cat{border:2px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;min-height:90px}
+.cat b{display:block;margin-bottom:6px;color:var(--acc)}
+.cat .chip{cursor:pointer;font-size:15px}
+.s{margin:0 0 14px}
+select{font:inherit;padding:4px 6px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+.pre{margin-bottom:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Diskussion B2.1</h1>
+<p class="mut">Thema: Sollte es an der Uni keine Anwesenheitspflicht geben?</p>
+<p>Drei Schritte: Dialog ordnen, Redemittel zuordnen, Grammatik üben. Tippen oder klicken Sie die Elemente an.</p>
+
+<section id="s1">
+<h2>1. Dialog in die richtige Reihenfolge bringen</h2>
+<p>Zwei Personen diskutieren. Tippen Sie die Beiträge in der richtigen Reihenfolge an. Zum Zurücklegen tippen Sie auf einen Beitrag in Ihrer Reihenfolge.</p>
+<h3>Ihre Reihenfolge</h3><div class="box blk" id="d-ans"></div>
+<h3>Durcheinander</h3><div class="blk" id="d-pool"></div>
+<div class="ctl" id="d-ctl"></div>
+</section>
+
+<section id="s2">
+<h2>2. Redemittel zuordnen</h2>
+<p>Tippen Sie zuerst ein Redemittel an, dann das passende Feld. Zum Zurücklegen tippen Sie das Redemittel im Feld an.</p>
+<div id="r-pool"></div>
+<div class="cats" id="r-cats"></div>
+<div class="ctl" id="r-ctl"></div>
+</section>
+
+<section id="s3">
+<h2>3. Grammatik</h2>
+<h3>Übung A: Konnektoren</h3>
+<p class="mut">Wählen Sie das passende Wort: weil, dass, obwohl, deshalb, trotzdem, allerdings.</p>
+<div id="g1"></div><div class="ctl" id="g1-ctl"></div>
+
+<h3>Übung B: Nebensätze – Wortstellung</h3>
+<p class="mut">Das Verb steht im Nebensatz am Ende. Bringen Sie die Wörter in die richtige Reihenfolge.</p>
+<div id="g2"></div><div class="ctl" id="g2-ctl"></div>
+
+<h3>Übung C: Höflich und vorsichtig formulieren</h3>
+<p class="mut">Konjunktiv II und Modalverben: Wählen Sie die richtige Form.</p>
+<div id="g3"></div><div class="ctl" id="g3-ctl"></div>
+</section>
+</main>
+
+<script>
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function ctl(id,f){var c=document.getElementById(id),r=el('span','res');
+ [['Prüfen',f.check,'main'],['Lösung zeigen',f.solve],['Neu starten',f.reset]].forEach(function(b){var x=el('button',b[2]||'',b[0]);x.type='button';x.onclick=function(){var m=b[1]();r.textContent=m||''};c.appendChild(x)});c.appendChild(r)}
+
+/* ordering widget */
+function order(poolEl,ansEl,items,correct,mixed){
+ var pool,ans;
+ function reset(){pool=mixed.map(function(i){return items[i]});ans=[];draw();return''}
+ function draw(cls){poolEl.innerHTML='';ansEl.innerHTML='';
+  pool.forEach(function(t){var b=el('button','chip',t);b.type='button';b.onclick=function(){pool.splice(pool.indexOf(t),1);ans.push(t);draw()};poolEl.appendChild(b)});
+  ans.forEach(function(t,i){var b=el('button','chip'+(cls?' '+cls[i]:''),t);b.type='button';b.onclick=function(){ans.splice(i,1);pool.push(t);draw()};ansEl.appendChild(b)})}
+ function check(){var n=0,cls=ans.map(function(t,i){var o=t===correct[i];if(o)n++;return o?'ok':'bad'});draw(cls);
+  return n+' von '+correct.length+' richtig'+(ans.length<correct.length?' (noch nicht alles gelegt)':'')}
+ function solve(){ans=correct.slice();pool=[];draw(correct.map(function(){return'ok'}));return''}
+ reset();return{check:check,solve:solve,reset:reset}}
+
+/* 1 dialogue */
+var D=["Ich würde gerne mit diesem Thema anfangen. Meiner Meinung nach sollte es an der Uni keine allgemeine Anwesenheitspflicht geben. Studierende sind erwachsen und sollten selbst entscheiden können, ob sie an einer Vorlesung teilnehmen möchten. Wie siehst du das?",
+"Ich verstehe deinen Standpunkt, aber ich bin eher dagegen. Ich finde, dass die Anwesenheit wichtig ist, weil man im Unterricht viele Informationen bekommt, die nicht unbedingt in den Lehrbüchern stehen.",
+"Da hast du teilweise recht. Allerdings hat eine fehlende Anwesenheitspflicht auch Vorteile. Zum Beispiel können Studierende ihre Zeit selbstständiger planen. Besonders diejenigen, die neben dem Studium arbeiten oder familiäre Verpflichtungen haben, profitieren davon.",
+"Das stimmt. Ein weiterer Vorteil wäre, dass Studierende lernen, mehr Verantwortung für ihr eigenes Lernen zu übernehmen. Trotzdem sehe ich ein Problem: Wenn es keine Anwesenheitspflicht gibt, könnten manche Studierende seltener zum Unterricht kommen und dadurch den Anschluss verlieren.",
+"Wenn ich kurz einhaken darf: Ich glaube, das hängt auch von der Motivation der Studierenden ab. Wer wirklich Interesse am Studium hat, wird wahrscheinlich freiwillig an den Veranstaltungen teilnehmen.",
+"Das sehe ich etwas anders. Nicht alle Studierenden sind immer motiviert. Manchmal braucht man einen gewissen Druck, um regelmäßig zu lernen. Außerdem lebt eine Universität auch vom Austausch zwischen den Studierenden.",
+"Das ist ein guter Punkt. Andererseits könnte man eine flexible Lösung finden. Zum Beispiel könnte die Anwesenheit nur bei Seminaren oder praktischen Veranstaltungen verpflichtend sein, während sie bei Vorlesungen freiwillig bleibt.",
+"Das finde ich eigentlich eine gute Idee. Bei Seminaren ist die aktive Teilnahme besonders wichtig, weil man dort diskutiert und in Gruppen arbeitet. Bei großen Vorlesungen könnte man dagegen mehr Freiheit lassen.",
+"Genau. Zusammenfassend würde ich sagen, dass eine allgemeine Anwesenheitspflicht nicht unbedingt notwendig ist. Wichtig ist meiner Meinung nach, dass die Studierenden Verantwortung übernehmen und die Universität ihnen genügend Flexibilität bietet.",
+"Da stimme ich dir zu. Eine Kombination aus freiwilliger Teilnahme und Anwesenheitspflicht bei bestimmten Veranstaltungen wäre wahrscheinlich die beste Lösung."];
+ctl('d-ctl',order(document.getElementById('d-pool'),document.getElementById('d-ans'),D,D,[3,7,1,9,5,0,8,2,6,4]));
+
+/* 2 Redemittel */
+var C=["Meinung äußern","Vorteile nennen","Nachteile nennen","Beispiele nennen","Zustimmen","Teilweise zustimmen","Widersprechen","Höflich unterbrechen","Nachfragen","Abschließen"];
+var R=[["Meiner Meinung nach …",0],["Ich bin davon überzeugt, dass …",0],["Ein großer Vorteil ist, dass …",1],["Das hat den Vorteil, dass …",1],["Problematisch finde ich, dass …",2],["Ein möglicher Nachteil besteht darin, dass …",2],["Zum Beispiel …",3],["Ein gutes Beispiel dafür ist …",3],["Da stimme ich dir vollkommen zu.",4],["Das sehe ich genauso.",4],["Da hast du teilweise recht.",5],["Einerseits hast du recht, andererseits …",5],["Da bin ich anderer Meinung.",6],["Ich kann deinem Argument nicht ganz zustimmen.",6],["Wenn ich kurz einhaken darf …",7],["Darf ich kurz etwas dazu sagen?",7],["Wie siehst du das?",8],["Hast du vielleicht ein Beispiel dafür?",8],["Zusammenfassend kann man sagen, dass …",9],["Letztendlich kommt es darauf an, dass …",9]];
+var mix=[13,2,17,6,19,10,0,15,4,8,18,11,1,16,7,12,3,14,9,5],place={},sel=null,chk=false;
+function rdraw(){var p=document.getElementById('r-pool'),k=document.getElementById('r-cats');p.innerHTML='';k.innerHTML='';
+ function chip(i,inCat){var b=el('button','chip'+(sel===i?' sel':''),R[i][0]);b.type='button';
+  if(chk&&inCat)b.className+=(R[i][1]===place[i]?' ok':' bad');
+  b.onclick=function(e){e.stopPropagation();chk=false;if(inCat){delete place[i]}else{sel=(sel===i?null:i)}rdraw()};return b}
+ mix.forEach(function(i){if(place[i]==null)p.appendChild(chip(i,false))});
+ C.forEach(function(n,c){var d=el('div','cat');d.appendChild(el('b','',n));
+  d.onclick=function(){if(sel!=null){place[sel]=c;sel=null;chk=false;rdraw()}};
+  mix.forEach(function(i){if(place[i]===c)d.appendChild(chip(i,true))});k.appendChild(d)})}
+ctl('r-ctl',{check:function(){chk=true;rdraw();var n=0;for(var i in place)if(R[i][1]===place[i])n++;return n+' von '+R.length+' richtig'+(Object.keys(place).length<R.length?' (noch nicht alles zugeordnet)':'')},
+ solve:function(){place={};R.forEach(function(r,i){place[i]=r[1]});sel=null;chk=true;rdraw();return''},
+ reset:function(){place={};sel=null;chk=false;rdraw();return''}});rdraw();
+
+/* selects */
+function gaps(id,rows,opts){var root=document.getElementById(id);
+ rows.forEach(function(r,i){var p=el('p','s');p.appendChild(document.createTextNode(r[0]+' '));
+  var s=el('select');s.appendChild(new Option('…',''));(r[3]||opts).forEach(function(o){s.appendChild(new Option(o,o))});
+  p.appendChild(s);p.appendChild(document.createTextNode(' '+r[2]));root.appendChild(p)});
+ var sels=root.querySelectorAll('select');
+ ctl(id+'-ctl',{check:function(){var n=0;sels.forEach(function(s,i){var o=s.value===rows[i][1];if(o)n++;s.className=s.value?(o?'ok':'bad'):''});return n+' von '+rows.length+' richtig'},
+  solve:function(){sels.forEach(function(s,i){s.value=rows[i][1];s.className='ok'});return''},
+  reset:function(){sels.forEach(function(s){s.value='';s.className=''});return''}})}
+gaps('g1',[["1. Ich finde,","dass","die Anwesenheit wichtig ist."],["2. Die Anwesenheit ist wichtig,","weil","man im Unterricht viele Informationen bekommt."],["3. Viele Studierende arbeiten neben dem Studium.","deshalb","können sie nicht immer in die Vorlesung kommen."],["4. Es gibt keine Pflicht.","trotzdem","kommen viele Studierende regelmäßig."],["5. Viele Studierende kommen regelmäßig,","obwohl","es keine Pflicht gibt."],["6. Freie Zeitplanung hat Vorteile.","allerdings","fehlt manchen Studierenden die Motivation."]],["weil","dass","obwohl","deshalb","trotzdem","allerdings"]);
+
+gaps('g3',[["1. Ich","würde","gerne etwas ergänzen.",["würde","wurde","werde"]],["2. Man","könnte","eine flexible Lösung finden.",["könnte","konnte","kann"]],["3. Die Universität","sollte","mehr Flexibilität bieten.",["sollte","sollen","soll"]],["4. Das","wäre","eine gute Lösung.",["wäre","war","wird"]],["5. Darf ich kurz etwas dazu","sagen","?",["sagen","gesagt","sagt"]]],[]);
+
+/* 2B word order */
+(function(){var rows=[["Ich finde, dass",["die","Anwesenheit","wichtig","ist."]],["Studierende lernen besser,",["weil","sie","mehr","Verantwortung","übernehmen."]],["Viele Studierende kommen regelmäßig,",["obwohl","es","keine","Pflicht","gibt."]]],root=document.getElementById('g2'),ws=[];
+ var mixes=[[2,0,3,1],[3,1,4,0,2],[4,2,0,3,1]];
+ rows.forEach(function(r,k){var w=el('div','');w.appendChild(el('p','pre',(k+1)+'. '+r[0]+' …'));var a=el('div','box'),p=el('div','');w.appendChild(a);w.appendChild(p);root.appendChild(w);ws.push(order(p,a,r[1],r[1],mixes[k]))});
+ ctl('g2-ctl',{check:function(){return ws.map(function(x){return x.check()}).join(' | ')},solve:function(){ws.forEach(function(x){x.solve()});return''},reset:function(){ws.forEach(function(x){x.reset()});return''}})})();
+</script>
+</body>
+</html>
